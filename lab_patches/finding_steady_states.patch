@@ -1,0 +1,135 @@
+--- a/2D_simulations/finding_steady_states.py
++++ b/2D_simulations/finding_steady_states.py
+@@ -1,6 +1,6 @@
+ import math
+ import numpy as np
+-
++from typing import Tuple, Mapping
+ # ---------- Hill with gradients (scalar-fast) ----------
+ def hill_with_grads(a, i, ka, ki, n, m, basal=0.0, activator_type = "juxtacrine"):
+     # Guard against zero/negatives
+@@ -147,7 +147,124 @@
+ 
+     # If nothing stable/non-null found, return zeros (caller can handle)
+     return 0.0, 0.0, 0.0
++    # Convert production / decay ratios into linear scaling factors.
++def find_unstable_fixed_point(
++    p: Mapping[str, float],
++    activator_type: str = "juxtacrine",
++    tol: float = 5e-4,
++    max_newton: int = 12,
++    require_saddle: bool = False,
++) -> Tuple[float, float, float]:
++    """
++    Find the non-null, reaction-unstable steady state.
+ 
++    This is similar to fast_stable_steady_state(), but returns a fixed point that is
++    unstable to perturbations in the reaction-only dynamics. This is useful for
++    probing the system's behavior when it is pushed away from a stable state.
++
++    Unlike fast_stable_steady_state(), this always does a full coarse scan over H
++    rather than a couple of Newton seeds — in a bistable system the unstable root
++    typically sits between two stable roots, so a scan is needed to bracket it
++    reliably rather than assuming Newton lands near it from a fixed starting guess.
++
++    Parameters
++    ----------
++    p
++        Parameter dictionary with keys:
++        - act_prod_rate
++        - act_decay_rate
++        - inh_prod_rate
++        - inh_decay_rate
++        - act_half_sat
++        - inh_half_sat
++        - act_hill_coeff
++        - inh_hill_coeff
++        - basal_prod (optional)
++    activator_type
++        Reserved for API compatibility with hill_with_grads.
++    tol
++        Root-finding tolerance.
++    max_newton
++        Unused directly (kept for signature parity); the coarse scan + Brent
++        refinement below does not iterate Newton steps the way
++        fast_stable_steady_state() does.
++    require_saddle
++        If True, only accept a root with eigenvalues of opposite sign (a true
++        saddle — one stable direction, one unstable). If False (default), accept
++        any root with at least one eigenvalue of positive real part.
++
++    Returns
++    -------
++    (a*, i*, H*) for the unstable fixed point, or (0.0, 0.0, 0.0) if no
++    non-null unstable root is found (e.g. the system is monostable).
++    """
++    A = float(p["act_prod_rate"]) / float(p["act_decay_rate"])
++    I = float(p["inh_prod_rate"]) / float(p["inh_decay_rate"])
++
++    ka = p["act_half_sat"]; ki = p["inh_half_sat"]
++    n = p["act_hill_coeff"]; m = p["inh_hill_coeff"]
++    basal = float(p.get("basal_prod", 0.0))
++
++    H_lo = basal + (1e-9 if basal == 0.0 else 0.0)
++    H_hi = basal + 1.0 - 1e-9
++
++    def F(H):
++        Hval, _, _ = hill_with_grads(A * H, I * H, ka, ki, n, m, basal, activator_type)
++        return Hval
++
++    def g(H):
++        return F(H) - H
++
++    def _is_unstable(a, i):
++        H, dH_da, dH_di = hill_with_grads(
++            a, i, ka, ki, n, m, basal, activator_type
++        )
++        ba, bi = p["act_prod_rate"], p["inh_prod_rate"]
++        la, li = p["act_decay_rate"], p["inh_decay_rate"]
++        J = np.array(
++            [[ba * dH_da - la, ba * dH_di],
++             [bi * dH_da, bi * dH_di - li]],
++            dtype=float,
++        )
++        ev = np.linalg.eigvals(J)
++        real_parts = np.real(ev)
++        if require_saddle:
++            return real_parts.min() < 0 < real_parts.max()
++        return np.any(real_parts > 0)
++
++    # Full coarse scan — every sign change in g(H) is a candidate root.
++    Nscan = 64
++    Hs = np.linspace(H_lo, H_hi, Nscan)
++    gs = np.array([g(h) for h in Hs])
++
++    intervals = []
++    for k in range(Nscan - 1):
++        if not np.isfinite(gs[k]) or not np.isfinite(gs[k + 1]):
++            continue
++        if gs[k] == 0.0:
++            intervals.append((max(H_lo, Hs[k] - 1e-6), min(H_hi, Hs[k] + 1e-6)))
++        elif gs[k] * gs[k + 1] < 0:
++            intervals.append((Hs[k], Hs[k + 1]))
++
++    candidates = []
++    for lo, hi in intervals:
++        H = _mini_brent(g, lo, hi, tol)
++        if abs(g(H)) >= 5 * tol:
++            continue
++        a = max(A * H, 0.0)
++        i = max(I * H, 0.0)
++        if (a > 0 or i > 0) and _is_unstable(a, i):
++            candidates.append((a, i, H))
++
++    if not candidates:
++        return 0.0, 0.0, 0.0
++
++    # In the common bistable case there's exactly one unstable root between
++    # the two stable branches; if more than one candidate turns up, take the
++    # one closest to the midpoint of the H range as the most likely "middle" root.
++    H_mid = 0.5 * (H_lo + H_hi)
++    a, i, H = min(candidates, key=lambda c: abs(c[2] - H_mid))
++    return _round_if_needed(a, tol), _round_if_needed(i, tol), H
+ # --- helpers ---
+ def _mini_brent(g, a, b, tol):
+     # Very small Brent-ish solver: enough for 3 decimals, ~20 evals worst-case

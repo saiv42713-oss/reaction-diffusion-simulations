@@ -1,0 +1,379 @@
+{
+ "meta": {
+  "created": "2026-12-02 13:35:54",
+  "python": "3.13.5",
+  "numpy": "2.4.2",
+  "machine": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "full_steps": 50000,
+  "wall_seconds_all_jobs": 728.6,
+  "jobs": 8
+ },
+ "points": {
+  "6.5,4": {
+   "label": "TURING",
+   "info": {
+    "label": "TURING",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 2.199\nthreshold=0.438, amp1=0.043800000000000006, amp2=0.657\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 1.08e-02\nStopped at step 49999, total average difference per tile over 1000 steps = 8.41e-03\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 726.94,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 2.2369456613675203,
+    "std": 2.23176107124966,
+    "max": 5.608426903604979,
+    "n_on": 5269
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 2.2522550089161086,
+    "std": 2.2219376254771603,
+    "max": 5.52306685360309,
+    "n_on": 5321
+   }
+  },
+  "6.5,5": {
+   "label": "TURING",
+   "info": {
+    "label": "TURING",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 1.267\nthreshold=0.484, amp1=0.0484, amp2=0.726\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 8.03e-03\nStopped at step 49999, total average difference per tile over 1000 steps = 8.35e-03\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 723.0,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 1.6680808098243196,
+    "std": 2.094228928270483,
+    "max": 5.520769730223977,
+    "n_on": 4091
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 1.6931274298392949,
+    "std": 2.0763495039819837,
+    "max": 5.475594751308279,
+    "n_on": 4197
+   }
+  },
+  "6.5,6": {
+   "label": "IRREGULAR",
+   "info": {
+    "label": "IRREGULAR",
+    "decided_by": "Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 7.86e-03\nStopped at step 49999, total average difference per tile over 1000 steps = 1.01e-02\ndecided by Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state); converged: random start NO, spike run NO\n",
+   "seconds": 724.52,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 1.3145104534639607,
+    "std": 1.9324998181509279,
+    "max": 5.545121047145525,
+    "n_on": 3349
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 1.3232067005404256,
+    "std": 1.9114871766327093,
+    "max": 5.416993601859714,
+    "n_on": 3407
+   }
+  },
+  "4.5,3.5": {
+   "label": "IRREGULAR",
+   "info": {
+    "label": "IRREGULAR",
+    "decided_by": "Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 6.55e-03\nStopped at step 49999, total average difference per tile over 1000 steps = 6.61e-03\ndecided by Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state); converged: random start NO, spike run NO\n",
+   "seconds": 723.01,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 1.0900578941986743,
+    "std": 1.4337595880355998,
+    "max": 3.838255839900989,
+    "n_on": 3598
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 1.1023854897449266,
+    "std": 1.4210786944397027,
+    "max": 3.7912139634373934,
+    "n_on": 3723
+   }
+  },
+  "7,8.5": {
+   "label": "IRREGULAR",
+   "info": {
+    "label": "IRREGULAR",
+    "decided_by": "Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 6.42e-03\nStopped at step 49999, total average difference per tile over 1000 steps = 1.48e-02\ndecided by Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state); converged: random start NO, spike run NO\n",
+   "seconds": 719.03,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 1.0030940784249724,
+    "std": 1.774297014090157,
+    "max": 5.883691919309003,
+    "n_on": 2590
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 0.9675263511814752,
+    "std": 1.7772957353116994,
+    "max": 5.810807768813291,
+    "n_on": 2444
+   }
+  },
+  "2.5,1": {
+   "label": "TURING",
+   "info": {
+    "label": "TURING",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 1.171\nthreshold=1.029, amp1=0.10289999999999999, amp2=1.5434999999999999\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 2.83e-03\nStopped at step 49999, total average difference per tile over 1000 steps = 7.20e-03\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 708.35,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 0.9310413618696057,
+    "std": 0.9275204449366926,
+    "max": 2.231584640358022,
+    "n_on": 4628
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 0.16589618252457913,
+    "std": 0.5352170040940677,
+    "max": 2.1091103022873217,
+    "n_on": 828
+   }
+  },
+  "10,2": {
+   "label": "ON",
+   "info": {
+    "label": "ON",
+    "decided_by": "Check 1 (random start uniform high)",
+    "converged_random": true,
+    "converged_spike": true
+   },
+   "stdout": "a_ss before threshold: 9.385\nthreshold=0.317, amp1=0.0317, amp2=0.47550000000000003\nspike height for the spike run: 25\nStopped at step 6000, total average difference per tile over 1000 steps = 0.00e+00\nStopped at step 6000, total average difference per tile over 1000 steps = 1.35e-10\ndecided by Check 1 (random start uniform high); converged: random start yes, spike run yes\n",
+   "seconds": 79.35,
+   "steps_cap": 50000,
+   "final_step_random": 6000,
+   "summary_random": {
+    "mean": 9.387832053676448,
+    "std": 1.5324102396753644e-15,
+    "max": 9.387832053676448,
+    "n_on": 10000
+   },
+   "final_step_spike": 6000,
+   "summary_spike": {
+    "mean": 9.387832053676467,
+    "std": 2.7139616727509888e-14,
+    "max": 9.387832053676538,
+    "n_on": 10000
+   }
+  },
+  "9.5,6.5": {
+   "label": "TURING",
+   "info": {
+    "label": "TURING",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 2.629\nthreshold=0.349, amp1=0.0349, amp2=0.5235\nspike height for the spike run: 25\nStopped at step 49999, total average difference per tile over 1000 steps = 1.29e-02\nStopped at step 49999, total average difference per tile over 1000 steps = 1.13e-02\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 721.2,
+   "steps_cap": 50000,
+   "final_step_random": 49999,
+   "summary_random": {
+    "mean": 2.886417691153958,
+    "std": 3.182977908289305,
+    "max": 8.077782506577897,
+    "n_on": 4999
+   },
+   "final_step_spike": 49999,
+   "summary_spike": {
+    "mean": 2.915788206288211,
+    "std": 3.1654738927982824,
+    "max": 8.034872184405161,
+    "n_on": 5089
+   }
+  }
+ },
+ "field_points": {
+  "6.5,4@5000": {
+   "label": "TURING",
+   "info": {
+    "label": "TURING",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 2.199\nthreshold=0.438, amp1=0.043800000000000006, amp2=0.657\nspike height for the spike run: 25\nStopped at step 4999, total average difference per tile over 1000 steps = 8.59e-02\nStopped at step 4999, total average difference per tile over 1000 steps = 4.92e-01\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 87.94,
+   "steps_cap": 5000,
+   "final_step_random": 4999,
+   "summary_random": {
+    "mean": 2.249893814599818,
+    "std": 2.1924744505789726,
+    "max": 5.7112053122109305,
+    "n_on": 5424
+   },
+   "final_step_spike": 4999,
+   "summary_spike": {
+    "mean": 1.8760334481202425,
+    "std": 2.1928849803567605,
+    "max": 5.668056150238421,
+    "n_on": 4419
+   }
+  },
+  "4.5,3.5@5000": {
+   "label": "IRREGULAR",
+   "info": {
+    "label": "IRREGULAR",
+    "decided_by": "Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 4999, total average difference per tile over 1000 steps = 5.24e-02\nStopped at step 4999, total average difference per tile over 1000 steps = 2.47e-01\ndecided by Check 3 (random-start pattern test) + wedge gate (no_uniform_on_state); converged: random start NO, spike run NO\n",
+   "seconds": 76.9,
+   "steps_cap": 5000,
+   "final_step_random": 4999,
+   "summary_random": {
+    "mean": 1.0952660483177679,
+    "std": 1.4124345860304985,
+    "max": 3.924466013366168,
+    "n_on": 3674
+   },
+   "final_step_spike": 4999,
+   "summary_spike": {
+    "mean": 0.7009454251062401,
+    "std": 1.265377790287214,
+    "max": 3.7946408888020633,
+    "n_on": 2340
+   }
+  },
+  "10,2@5000": {
+   "label": "ON",
+   "info": {
+    "label": "ON",
+    "decided_by": "Check 1 (random start uniform high)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 9.385\nthreshold=0.317, amp1=0.0317, amp2=0.47550000000000003\nspike height for the spike run: 25\nStopped at step 4999, total average difference per tile over 1000 steps = 5.76e-12\nStopped at step 4999, total average difference per tile over 1000 steps = 1.14e-04\ndecided by Check 1 (random start uniform high); converged: random start NO, spike run NO\n",
+   "seconds": 80.84,
+   "steps_cap": 5000,
+   "final_step_random": 4999,
+   "summary_random": {
+    "mean": 9.387832053676448,
+    "std": 1.5324102396753644e-15,
+    "max": 9.387832053676448,
+    "n_on": 10000
+   },
+   "final_step_spike": 4999,
+   "summary_spike": {
+    "mean": 9.387832284478392,
+    "std": 1.5292584156586995e-07,
+    "max": 9.38783273800971,
+    "n_on": 10000
+   }
+  },
+  "6.5,4@1000": {
+   "label": "ON",
+   "info": {
+    "label": "ON",
+    "decided_by": "Check 1 (random start uniform high)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 2.199\nthreshold=0.438, amp1=0.043800000000000006, amp2=0.657\nspike height for the spike run: 25\nStopped at step 999, total average difference per tile over 1000 steps = 2.21e-02\nStopped at step 999, total average difference per tile over 1000 steps = 4.36e-04\ndecided by Check 1 (random start uniform high); converged: random start NO, spike run NO\n",
+   "seconds": 15.83,
+   "steps_cap": 1000,
+   "final_step_random": 999,
+   "summary_random": {
+    "mean": 2.197704055248294,
+    "std": 0.06262866151738453,
+    "max": 2.3095545942100646,
+    "n_on": 10000
+   },
+   "final_step_spike": 999,
+   "summary_spike": {
+    "mean": 0.025134719197371102,
+    "std": 0.7822757915516968,
+    "max": 24.75,
+    "n_on": 10
+   }
+  },
+  "4.5,3.5@1000": {
+   "label": "UNCERTAIN",
+   "info": {
+    "label": "UNCERTAIN",
+    "decided_by": "Check 3 (random-start pattern test)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 999, total average difference per tile over 1000 steps = 3.77e-03\nStopped at step 999, total average difference per tile over 1000 steps = 3.62e-04\ndecided by Check 3 (random-start pattern test); converged: random start NO, spike run NO\n",
+   "seconds": 14.54,
+   "steps_cap": 1000,
+   "final_step_random": 999,
+   "summary_random": {
+    "mean": 0.49453569901458067,
+    "std": 0.28471515637171685,
+    "max": 1.0062923496529665,
+    "n_on": 3
+   },
+   "final_step_spike": 999,
+   "summary_spike": {
+    "mean": 0.02501634405971845,
+    "std": 0.7822713760130672,
+    "max": 24.75,
+    "n_on": 10
+   }
+  },
+  "10,2@1000": {
+   "label": "ON",
+   "info": {
+    "label": "ON",
+    "decided_by": "Check 1 (random start uniform high)",
+    "converged_random": false,
+    "converged_spike": false
+   },
+   "stdout": "a_ss before threshold: 9.385\nthreshold=0.317, amp1=0.0317, amp2=0.47550000000000003\nspike height for the spike run: 25\nStopped at step 999, total average difference per tile over 1000 steps = 3.07e-02\nStopped at step 999, total average difference per tile over 1000 steps = 4.80e-04\ndecided by Check 1 (random start uniform high); converged: random start NO, spike run NO\n",
+   "seconds": 18.18,
+   "steps_cap": 1000,
+   "final_step_random": 999,
+   "summary_random": {
+    "mean": 9.379568369646435,
+    "std": 0.2672294829716322,
+    "max": 9.849637610354883,
+    "n_on": 10000
+   },
+   "final_step_spike": 999,
+   "summary_spike": {
+    "mean": 0.02534187568826323,
+    "std": 0.7822906592226003,
+    "max": 24.75,
+    "n_on": 10
+   }
+  }
+ }
+}

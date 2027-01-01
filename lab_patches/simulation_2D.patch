@@ -1,0 +1,58 @@
+--- a/2D_simulations/simulation_2D.py
++++ b/2D_simulations/simulation_2D.py
+@@ -14,9 +14,11 @@
+ 
+ import numpy as np
+ 
+-from finding_steady_states import fast_stable_steady_state
++from finding_steady_states import fast_stable_steady_state, find_unstable_fixed_point
+ 
++from CDS.activator_input import activator_random_spikes
+ 
++
+ def initialize_fields_2d(
+     Ny: int,
+     Nx: int,
+@@ -76,14 +78,9 @@
+         inhibitor[Ny // 2, Nx // 2] = spike_value_i
+ 
+     elif init_mode == "activator_random_spikes":
+-        n_points = int(n_points)
+-        if n_points > 0:
+-            if spike_indices is not None:
+-                indices = spike_indices
+-            else:
+-                indices = np.random.choice(Ny * Nx, size=n_points, replace=False)
+-            for idx in indices:
+-                activator[idx // Nx, idx % Nx] = set_peak_height
++        activator, inhibitor = activator_random_spikes(
++            Ny, Nx, n_points, set_peak_height, spike_indices
++        )
+ 
+     elif init_mode == "inhibitor_spike":
+         inhibitor[Ny // 2, Nx // 2] = spike_value
+@@ -225,6 +222,8 @@
+     a_ss, i_ss
+         Stable ON-state reference values used for initialization and nucleation.
+     """
++
++    
+     try:
+         a_ss, i_ss, _ = fast_stable_steady_state(p, activator_type, tol=5e-4, max_newton=12)
+     except Exception:
+@@ -232,7 +231,14 @@
+ 
+     if not (a_ss > 0.0 and i_ss > 0.0 and np.isfinite(a_ss) and np.isfinite(i_ss)):
+         a_ss = i_ss = float(spike_value)
+-
++    # new: optionally compute the unstable fixed point too 
++    if p.get("use_unstable_fp", False):
++        try:
++            a_ss, i_ss, _ = find_unstable_fixed_point(p, activator_type, tol=5e-4, max_newton=12)
++        except Exception:
++            pass  # falls back to the stable a_ss/i_ss already computed above
++        if not (a_ss > 0.0 and i_ss > 0.0 and np.isfinite(a_ss) and np.isfinite(i_ss)):
++            a_ss = i_ss = float(spike_value)
+     init_seed = 2
+     init_rng = np.random.default_rng(init_seed)
+     spike_indices = None
