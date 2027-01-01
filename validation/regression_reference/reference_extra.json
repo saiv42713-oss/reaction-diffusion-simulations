@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "created": "2026-12-18 17:10:33",
+  "python": "3.13.5",
+  "numpy": "2.4.2",
+  "machine": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "full_steps": 10000,
+  "wall_seconds_all_jobs": 26.9,
+  "jobs": 2
+ },
+ "points": {
+  "3,12": {
+   "label": "OFF",
+   "info": {
+    "label": "OFF",
+    "decided_by": "Check 4 (both runs empty)",
+    "converged_random": true,
+    "converged_spike": true
+   },
+   "stdout": "a_ss before threshold: 0.0\nthreshold=None, amp1=0.2, amp2=2.0\nspike height for the spike run: 25\nStopped at step 6000, total average difference per tile over 1000 steps = 8.00e-12\nStopped at step 6000, total average difference per tile over 1000 steps = 1.58e-11\ndecided by Check 4 (both runs empty); converged: random start yes, spike run yes\n",
+   "seconds": 25.26,
+   "steps_cap": 10000,
+   "final_step_random": 6000,
+   "summary_random": {
+    "mean": 6.0388915957808685e-27,
+    "std": 3.080092549401725e-27,
+    "max": 2.4612746684085314e-26,
+    "n_on": 0
+   },
+   "final_step_spike": 6000,
+   "summary_spike": {
+    "mean": 6.393414921109933e-26,
+    "std": 7.175221994902157e-25,
+    "max": 1.8902256099458258e-23,
+    "n_on": 0
+   }
+  },
+  "5,1": {
+   "label": "ON",
+   "info": {
+    "label": "ON",
+    "decided_by": "Check 1 (random start uniform high)",
+    "converged_random": true,
+    "converged_spike": true
+   },
+   "stdout": "a_ss before threshold: 4.658\nthreshold=0.471, amp1=0.0471, amp2=0.7064999999999999\nspike height for the spike run: 25\nStopped at step 6000, total average difference per tile over 1000 steps = 1.96e-17\nStopped at step 6000, total average difference per tile over 1000 steps = 2.28e-05\ndecided by Check 1 (random start uniform high); converged: random start yes, spike run yes\n",
+   "seconds": 25.41,
+   "steps_cap": 10000,
+   "final_step_random": 6000,
+   "summary_random": {
+    "mean": 4.655891779863601,
+    "std": 4.376725437686366e-14,
+    "max": 4.655891779863657,
+    "n_on": 10000
+   },
+   "final_step_spike": 6000,
+   "summary_spike": {
+    "mean": 4.655891821671131,
+    "std": 4.118848569899752e-08,
+    "max": 4.655891977824468,
+    "n_on": 10000
+   }
+  }
+ }
+}

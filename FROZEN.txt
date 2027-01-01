@@ -1,0 +1,2 @@
+Frozen Dec 30 2026. Simulation settings final. Dip cutoff to be chosen on the tuning half only.
+88c4ecaec0e5781c0504fbe8a13765a52ab4d79be8cd064b2227679dea736529  constants.py
