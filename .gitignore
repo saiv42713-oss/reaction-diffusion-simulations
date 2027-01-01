@@ -1,59 +1,14 @@
-# Python and editors
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *.egg-info/
-venv/
-.venv/
-.env
-.env/
-.vscode/
-.idea/
 .DS_Store
-
-# Results that the scripts make again
-*.csv
 *.log
-*.npy
-*.npz
-*.png
-*.mp4
-!validation/regression_reference/*.npy
-!circuits/Samples/*.png
-results/
-runs/
-simulation_results/
-outputs/
-classify_outputs/
-run_all_log.txt
-.run_all_done
-
-# Old versions
-backup_before_*/
-archived/
-extras/
-spike_test_v1.py
-classify_regime_before_gate.py
-fig_1c_replication.py
-CDS_main.py
-src/CDS/*
-!src/CDS/activator_input.py
-
-# Held back until all raters have finished
-rater_study/
-make_blind_sets.py
-make_classifier_labels.py
-analyze_raters.py
-blind_sets/
-blind_sets_keys_DO_NOT_OPEN/
-labeling_keys_DO_NOT_OPEN/
-labeling_set*/
-heldout*/
-*DO_NOT_OPEN*
-return_table*
-classifier_labels*
-
-# Released later
-NOTICE.md
-circuits/JAPI_Circuit.py
-validation/t8_runner.py
-validation/refit_dip_ratio.py
+*.pot
+*.pyc
+# Generated outputs / results — regenerate via the relevant script instead of committing
+outputs/*.png
+data/*_results.json
+data/classification_results.csv
+data/checkpoint_results.csv
+calibration_*.png
